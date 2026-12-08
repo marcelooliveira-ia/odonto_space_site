@@ -19,6 +19,7 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined;
     <script is:inline define:vars={{ gtmId }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag; // define:vars isola o escopo; site.ts usa window.gtag
       gtag('consent', 'default', {
         ad_storage: 'denied',
         analytics_storage: 'denied',
