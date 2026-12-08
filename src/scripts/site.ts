@@ -52,6 +52,9 @@ if (man) {
 // Medição de cliques no WhatsApp (dataLayer só existe com GTM e consentimento)
 d.addEventListener('click', (e) => {
   const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-wa]');
-  const w = window as unknown as { dataLayer?: unknown[]; __odontoGtmLoaded?: boolean };
-  if (a && w.dataLayer && w.__odontoGtmLoaded) w.dataLayer.push({ event: 'whatsapp_click', wa_origem: a.dataset.wa, wa_pagina: location.pathname });
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void; __odontoGtmLoaded?: boolean };
+  if (!a || !w.gtag || !w.__odontoGtmLoaded) return;
+  // Só links do WhatsApp contam como conversão; "Como chegar" (Google Maps) vira evento próprio.
+  const event = /wa\.me|whatsapp\.com/i.test(a.href) ? 'whatsapp_click' : 'maps_click';
+  w.gtag('event', event, { wa_origem: a.dataset.wa, wa_pagina: location.pathname });
 });

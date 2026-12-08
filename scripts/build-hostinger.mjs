@@ -19,6 +19,10 @@ try { commit = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim
 
 const env = { ...process.env, PUBLIC_SITE_URL: site, PUBLIC_BASE_PATH: '/', PUBLIC_BUILD_COMMIT: commit };
 delete env.PUBLIC_NOINDEX; // produção deve ser indexável
+// Tag do Google (GA4 "clinicaodontospace.com.br", conta ODONTO SPACE). Só carrega após o aceite de cookies.
+// Para desligar a medição: PUBLIC_GTM_ID= (vazio) no comando de build.
+if (env.PUBLIC_GTM_ID === undefined) env.PUBLIC_GTM_ID = 'GTM-KQNLC88K';
 
 execSync('npx astro build', { stdio: 'inherit', env });
+execSync('node scripts/csp-htaccess.mjs', { stdio: 'inherit', env });
 execSync('node scripts/validar-dist.mjs', { stdio: 'inherit', env });

@@ -21,7 +21,7 @@ npm ci
 PUBLIC_SITE_URL=https://www.SEUDOMINIO.com.br scripts/gerar-branch-dist.sh
 git push origin hostinger-dist
 ```
-`PUBLIC_SITE_URL` define canonical, sitemap, `robots.txt`, Open Graph e dados estruturados. Um build com domínio errado gera SEO errado: refaça o build se o domínio mudar. O build usa `PUBLIC_BASE_PATH=/`, não define `PUBLIC_NOINDEX` e não ativa GTM.
+`PUBLIC_SITE_URL` define canonical, sitemap, `robots.txt`, Open Graph e dados estruturados. Um build com domínio errado gera SEO errado: refaça o build se o domínio mudar. O build usa `PUBLIC_BASE_PATH=/`, não define `PUBLIC_NOINDEX` e ativa a tag do Google `GTM-KQNLC88K` (GA4), que só carrega após o aceite no aviso de cookies. A CSP do `.htaccess` é gerada no build (`scripts/csp-htaccess.mjs`) com os hashes dos scripts inline e os domínios do Google.
 
 ## Validações automáticas (`npm run validar:dist`)
 Roda ao final de cada `build:hostinger`. Falha se houver: recurso (imagem, CSS, JS, fonte, link) inexistente; caminho relativo; link `http://`; resquício de `odonto_space_site` ou `github.io`; `noindex` fora da 404 e do redirecionamento; canonical, `robots.txt` ou sitemap fora do domínio informado.

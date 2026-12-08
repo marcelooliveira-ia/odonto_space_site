@@ -7,7 +7,8 @@
  *   após o aceite explícito do visitante (armazenado em localStorage).
  * - GA4 e Google Ads devem ser configurados DENTRO do GTM (tags com gatilhos
  *   de consentimento), não aqui.
- * - Eventos: clique em botões com [data-wa] gera "whatsapp_click" no dataLayer
+ * - PUBLIC_GTM_ID pode ser um contêiner do Tag Manager ou a tag do Google (GTM-…) do GA4.
+ * - Eventos: clique em [data-wa] envia gtag('event', 'whatsapp_click' | 'maps_click')
  *   (somente com consentimento).
  */
 const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined;
@@ -35,6 +36,7 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined;
           ad_user_data: 'granted',
           ad_personalization: 'granted',
         });
+        gtag('js', new Date());
         window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
         var s = document.createElement('script');
         s.async = true;
