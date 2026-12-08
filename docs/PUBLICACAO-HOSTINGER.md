@@ -40,3 +40,9 @@ Roda ao final de cada `build:hostinger`. Falha se houver: recurso (imagem, CSS, 
 
 ## Pendências do cliente que continuam valendo
 Ver `docs/PENDENCIAS.md` (CROs, responsável técnico, CNPJ, política de privacidade revisada, fotos reais, etc.).
+
+## Estado da produção (2026-12-08)
+- No ar em https://www.clinicaodontospace.com.br (site PHP/HTML na Hostinger, implantação automática da branch `hostinger-dist` em `public_html`).
+- DNS no Registro.br (modo avançado): A `@` 149.62.37.151, CNAME `www` → raiz, TXT de verificação do Search Console. DNSSEC ativo.
+- **A CDN da Hostinger guarda o HTML em cache.** Depois de cada push na `hostinger-dist`, limpe o cache em hPanel → Desempenho → CDN → Limpar cache.
+- GA4: conta "ODONTO SPACE", propriedade `clinicaodontospace.com.br`, ID G-JK2NSXTTT5, tag do Google GTM-KQNLC88K. Eventos: `page_view`, `whatsapp_click` (conversão), `maps_click`. Search Console vinculado ao GA4.
