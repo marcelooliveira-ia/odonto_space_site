@@ -51,7 +51,7 @@ if (crumbs?.length) jsonld.push(breadcrumbSchema(siteUrl, [{ name: 'Início', pa
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <meta name="robots" content={noindex || import.meta.env.PUBLIC_NOINDEX ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#2f4a54" />
     <link rel="icon" href={href('/favicon.ico')} sizes="any" />

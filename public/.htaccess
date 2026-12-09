@@ -9,24 +9,58 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # As regras A a D tratam o domínio oficial e levam qualquer variação (http, sem www,
+  # barra final, index.html, endereço antigo) direto ao endereço canônico, em 1 salto só.
+  # O domínio temporário da Hostinger cai nas regras 1 a 4, com o comportamento anterior.
+
+  # A) Endereço antigo (versão anterior do site), com ou sem barra / index.html
+  RewriteCond %{HTTP_HOST} ^(www\.)?clinicaodontospace\.com\.br$ [NC]
+  RewriteRule ^ortodontia-invisalign(/|/index\.html)?$ https://www.clinicaodontospace.com.br/invisalign [L,R=301]
+
+  # B) /sitemap.xml (endereço que ferramentas e buscadores testam primeiro) -> índice do sitemap
+  RewriteCond %{HTTP_HOST} ^(www\.)?clinicaodontospace\.com\.br$ [NC]
+  RewriteRule ^sitemap\.xml$ https://www.clinicaodontospace.com.br/sitemap-index.xml [L,R=301]
+
+  # C) index.html digitado no endereço -> URL limpa (THE_REQUEST = só o pedido original,
+  #    não a reescrita interna da regra 4)
+  RewriteCond %{HTTP_HOST} ^(www\.)?clinicaodontospace\.com\.br$ [NC]
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+((?:[^?\s]*?[^/?\s])?)/*index\.html[?\s] [NC]
+  RewriteRule ^ https://www.clinicaodontospace.com.br/%1 [L,R=301]
+
+  # D) Barra final -> sem barra (trailingSlash: 'never')
+  RewriteCond %{HTTP_HOST} ^(www\.)?clinicaodontospace\.com\.br$ [NC]
+  RewriteRule ^(.+)/$ https://www.clinicaodontospace.com.br/$1 [L,R=301]
+
+  # E) /404.html acessado diretamente -> status 404 real (a página de erro continua sendo
+  #    servida pelo ErrorDocument; REDIRECT_STATUS vazio = pedido original, não o do erro)
+  RewriteCond %{ENV:REDIRECT_STATUS} ^$
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+404\.html[?\s] [NC]
+  RewriteRule ^404\.html$ - [R=404,L]
+
+  # Padronizar domínio raiz -> www, já em HTTPS (1 salto, vale para http e https)
+  RewriteCond %{HTTP_HOST} ^clinicaodontospace\.com\.br$ [NC]
+  RewriteRule ^ https://www.clinicaodontospace.com.br%{REQUEST_URI} [L,R=301]
+
   # 1) HTTPS obrigatório
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Padronizar domínio raiz -> www (o canonical usa https://www.clinicaodontospace.com.br).
-  RewriteCond %{HTTP_HOST} ^clinicaodontospace\.com\.br$ [NC]
-  RewriteRule ^ https://www.clinicaodontospace.com.br%{REQUEST_URI} [L,R=301]
-
-  # 2) Endereço antigo (versão anterior do site)
+  # 2) Endereço antigo (outros domínios, ex.: o temporário)
   RewriteRule ^ortodontia-invisalign/?$ /invisalign [L,R=301]
 
-  # 3) URLs canônicas não têm barra final (trailingSlash: 'never')
+  # 3) URLs canônicas não têm barra final (outros domínios)
   RewriteRule ^(.+)/$ /$1 [L,R=301]
 
   # 4) /pagina -> /pagina/index.html (sem redirecionar)
   RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
   RewriteRule ^(.+)$ /$1/index.html [L]
+</IfModule>
+
+# Domínio temporário da Hostinger (*.hostingersite.com): não indexar, para nenhum buscador.
+# Só casa com hostingersite.com, então o domínio oficial nunca recebe este cabeçalho.
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host "hostingersite\.com$" PREVIA_HOSTINGER
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -37,6 +71,7 @@ Options -Indexes
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set X-Robots-Tag "noindex, nofollow" env=PREVIA_HOSTINGER
 
   # HTML e XML sempre revalidados
   <FilesMatch "\.(html|xml|txt)$">
