@@ -31,12 +31,6 @@ Options -Indexes
   RewriteCond %{HTTP_HOST} ^(www\.)?clinicaodontospace\.com\.br$ [NC]
   RewriteRule ^(.+)/$ https://www.clinicaodontospace.com.br/$1 [L,R=301]
 
-  # E) /404.html acessado diretamente -> status 404 real (a página de erro continua sendo
-  #    servida pelo ErrorDocument; REDIRECT_STATUS vazio = pedido original, não o do erro)
-  RewriteCond %{ENV:REDIRECT_STATUS} ^$
-  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+404\.html[?\s] [NC]
-  RewriteRule ^404\.html$ - [R=404,L]
-
   # Padronizar domínio raiz -> www, já em HTTPS (1 salto, vale para http e https)
   RewriteCond %{HTTP_HOST} ^clinicaodontospace\.com\.br$ [NC]
   RewriteRule ^ https://www.clinicaodontospace.com.br%{REQUEST_URI} [L,R=301]
