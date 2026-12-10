@@ -47,8 +47,8 @@ const msgGeral = SERVICES.find((s) => s.title === 'Clínica geral')!.whatsappMes
         <figure class="pc rv"><Photo src={ortodontista} alt={ort.photoAlt} pos="50% 14%" widths={[400, 520, 800]} sizes="(max-width: 860px) 80vw, 400px" /></figure>
         <div>
           <p class="label rv">Ortodontia</p>
-          <h2 class="rv d1">Ortodontista</h2>
-          <p class="role rv d1">da ODONTO SPACE</p>
+          <h2 class="rv d1">{ort.name}</h2>
+          <p class="role rv d1">Ortodontista da ODONTO SPACE</p>
           <p class="lead rv d2">Responsável pelo atendimento de ortodontia na clínica. Na avaliação, analisa o seu caso e explica as opções de tratamento.</p>
           {ort.cro && <p class="small">{ort.cro}</p>}
           <div class="btn-row"><a class="link" href={href('/ortodontia-invisalign')}>Conheça a ortodontia <Icon name="arrow" size={16} /></a></div>

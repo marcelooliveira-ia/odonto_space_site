@@ -20,7 +20,7 @@ const faqs = [
     <WhatsAppButton slot="actions" message={msg} context="ortodontia-hero" size="lg" variant="light" label="Agendar avaliação ortodôntica" />
     <div slot="media" style="position:relative">
       <Photo src={ortodontista} alt={SITE.orthodontist.photoAlt} ratio="4 / 5" pos="50% 14%" eager widths={[400, 520, 800]} sizes="(max-width: 900px) 80vw, 420px" />
-      <div class="cap" style="position:absolute;right:-4%;bottom:5%;background:#fff;color:var(--ink);padding:.8rem 1.1rem;border-radius:4px;font-size:.76rem"><b style="display:block;font-size:.96rem">Ortodontista</b>da ODONTO SPACE</div>
+      <div class="cap" style="position:absolute;right:-4%;bottom:5%;background:#fff;color:var(--ink);padding:.8rem 1.1rem;border-radius:4px;font-size:.76rem"><b style="display:block;font-size:.96rem">{SITE.orthodontist.name}</b>Ortodontista · {SITE.orthodontist.cro}</div>
     </div>
   </PageHero>
 

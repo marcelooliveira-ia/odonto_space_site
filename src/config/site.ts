@@ -35,16 +35,16 @@ export const SITE = {
     title: 'Proprietário',
     role: 'Cirurgião-dentista clínico geral',
     name: 'Dr. Marcelo Souza' as string | null, // confirmado pelo responsável de marketing
-    cro: null as string | null, // PENDENTE: CRO
+    cro: 'CRO-RJ 34718' as string | null, // confirmado pelo responsável de marketing
     photoAlt: 'Proprietário da ODONTO SPACE, cirurgião-dentista clínico geral, sorrindo diante de uma parede clara',
   },
-  // Ortodontista (nome e CRO ainda não confirmados — o nome bordado no jaleco não é legível na foto).
+  // Ortodontista: primeiro nome e CRO informados pelo responsável de marketing (sobrenome/título ainda não confirmados).
   orthodontist: {
     title: 'Ortodontista',
     role: 'Ortodontia',
-    name: null as string | null, // PENDENTE
-    cro: null as string | null, // PENDENTE
-    photoAlt: 'Ortodontista da ODONTO SPACE, sorrindo diante de uma parede clara',
+    name: 'Sayonara' as string | null,
+    cro: 'CRO-RJ 46618' as string | null,
+    photoAlt: 'Sayonara, ortodontista da ODONTO SPACE, sorrindo diante de uma parede clara',
   },
   logoPath: null as string | null, // a logo é importada de src/assets/brand
   ogImagePath: '/og-odonto-space.png' as string | null, // em public/
