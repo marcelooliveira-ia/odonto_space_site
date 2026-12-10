@@ -33,20 +33,20 @@ export const SITE = {
   geo: null as { lat: number; lng: number } | null,
   googleMapsUrl: null as string | null, // link do perfil no Google Maps, quando existir
 
-  // Cirurgião-dentista clínico geral (nome confirmado; CRO pendente).
+  // Cirurgião-dentista clínico geral (nome e CRO confirmados pelo cliente).
   generalDentist: {
     title: 'Cirurgião-dentista',
     role: 'Clínica geral',
     name: 'Dr. Marcelo Souza',
-    cro: null as string | null,
+    cro: 'CRO-RJ 34718' as string | null,
     photoAlt: 'Dr. Marcelo Souza, cirurgião-dentista clínico geral, sorrindo diante de uma parede clara',
   },
-  // Ortodontista (nome confirmado; CRO pendente).
+  // Ortodontista (nome e CRO confirmados pelo cliente).
   orthodontist: {
     title: 'Ortodontista',
     role: 'Ortodontia',
     name: 'Sayonara Dias',
-    cro: null as string | null,
+    cro: 'CRO-RJ 46618' as string | null,
     photoAlt: 'Sayonara Dias, ortodontista da ODONTO SPACE, sorrindo diante de uma parede clara',
   },
   ogImagePath: '/og-odonto-space.png' as string | null, // em public/

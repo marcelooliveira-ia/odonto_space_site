@@ -65,7 +65,7 @@ const faqs = [
 
  <section class="prof" id="profissional">
   <div class="wrap">
-   <div class="ph1"><p class="label rv">Quem cuida da ortodontia</p><h2 class="rv d1">{SITE.orthodontist.name}</h2><p class="tm__role rv d1">Ortodontista · {SITE.name}</p></div>
+   <div class="ph1"><p class="label rv">Quem cuida da ortodontia</p><h2 class="rv d1">{SITE.orthodontist.name}</h2><p class="tm__role rv d1">Ortodontista · {SITE.name}{SITE.orthodontist.cro && ` · ${SITE.orthodontist.cro}`}</p></div>
    <div class="tm rv d1"><article class="tm__m"><figure class="tm__fig"><div class="ph tm__ph"><Pic src={ortodontista} alt={SITE.orthodontist.photoAlt} pos="50% 14%" sizes="(max-width: 700px) 26rem, 30rem" widths={[400, 520, 800]} /></div></figure><p class="tm__txt">Especialista responsável pelos tratamentos ortodônticos da clínica, a Dra. Sayonara Dias realiza uma análise detalhada do seu sorriso para apresentar as melhores opções de tratamento de forma clara. Assim, você entende todo o processo com tranquilidade e recebe orientação para buscar o resultado desejado.</p><p class="tm__cta"><a class="btn" href={whatsappLink(msg)} target="_blank" rel="noopener noreferrer" data-wa="ortodontia-profissional">Agendar avaliação ortodôntica</a></p></article></div>
   </div>
  </section>
