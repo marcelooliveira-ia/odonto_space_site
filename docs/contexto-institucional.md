@@ -19,11 +19,11 @@ Registro do que está **confirmado** e do que está **pendente** para o site. Fo
 - Textos educativos das páginas de serviço — revisão por cirurgião-dentista.
 
 ## Pendente (não publicado)
-Responsável técnico e CRO · sobrenome/título da Sayonara · horários · CEP · URL do Instagram/Facebook · link do perfil no Google · domínio final · fotos reais (fachada, recepção, consultórios, equipe) com autorização de uso de imagem · Política de Privacidade.
+Responsável técnico e CRO · horários · CEP · URL do Instagram/Facebook · link do perfil no Google · domínio final · fotos reais (fachada, recepção, consultórios, equipe) com autorização de uso de imagem · Política de Privacidade.
 
 ## Confirmado nesta versão
 - Dr. Marcelo Souza: proprietário e cirurgião-dentista clínico geral (confirmado pelo responsável de marketing). Não é implantodontista.
-- Fotografia da ortodontista: confirmada pelo responsável de marketing (Sayonara, CRO-RJ 46618; sobrenome pendente). Dr. Marcelo Souza: CRO-RJ 34718.
+- Fotografia da ortodontista: confirmada pelo responsável de marketing (Sayonara Dias, CRO-RJ 46618). Dr. Marcelo Souza: CRO-RJ 34718.
 
 ## Fora do escopo do site
 Oferta "Pacote Orto R$149,90" (campanha comercial, não faz parte do posicionamento permanente).

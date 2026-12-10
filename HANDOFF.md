@@ -57,7 +57,7 @@ Endodontia e Clínica geral aparecem só como cards na home ("Consulte a equipe"
 
 - **Fotos reais da equipe (`src/assets/team/`):**
   - `proprietario.jpg`: Dr. Marcelo Souza (nome bordado no jaleco; confirmado pelo responsável como proprietário e cirurgião-dentista clínico geral, **não** implantodontista). **Atenção:** é a foto substituta da pasta "Para usar" do Drive (`WhatsApp Image 2025-10-09 at 15.45.37 (4).jpeg`), tratada. O arquivo original enviado pelo responsável **nunca chegou ao disco**.
-  - `ortodontista.jpg`: enviada pelo responsável (720×1280 px, baixa resolução), tratada. Identificada como Sayonara (CRO-RJ 46618), conforme informado; sobrenome e título (Dra.) não confirmados.
+  - `ortodontista.jpg`: enviada pelo responsável (720×1280 px, baixa resolução), tratada. Sayonara Dias, ortodontista (CRO-RJ 46618), confirmado pelo responsável.
   - Tratamento: exposição pelo rosto, balanço de branco, neutralização só do fundo, contraste leve, nitidez só na luminância; sem retoque de pele.
 - **Imagens de banco (`src/assets/photos/`, 12 arquivos):** Pexels (licença livre para uso comercial), copiadas do acervo privado `odonto_space` (pasta `2026-11/_Banco de fotos` e peças), redimensionadas a no máximo 2000 px. Origem de cada uma e página onde é usada em `docs/IMAGE-CREDITS.md`. Aparecem como "Imagem ilustrativa". Não mostram a clínica nem seus profissionais.
 - **Marca e fontes:** `src/assets/brand/`, `src/assets/fonts/`. Favicon e imagem de compartilhamento em `public/` (`og-odonto-space.png` é a logo preta sobre fundo claro, 1200×630).
@@ -99,7 +99,7 @@ Endodontia e Clínica geral aparecem só como cards na home ("Consulte a equipe"
 
 1. **Abrir e conferir o site publicado** no navegador (desktop e celular) e comparar com o `dist` local.
 2. **Receber e aplicar fotos reais:** original do proprietário e da ortodontista (trocar `src/assets/team/*.jpg` mantendo o nome; proporção 4:5, mínimo 1000 px), fachada, recepção e consultório (substituir a galeria e os banners). Reaplicar o tratamento fotográfico (exposição, balanço de branco, fundo neutro).
-3. **Confirmar com a clínica:** sobrenome/título da Sayonara (e confirmar que é a ortodontista da foto), responsável técnico (`SITE.technicalResponsible`), horários (`SITE.hours`), CEP, Instagram (`@clinicaodontospace`, ainda sem URL no código), link do perfil no Google, Clínica geral e Invisalign, autorização de uso de imagem dos dois profissionais.
+3. **Confirmar com a clínica:** responsável técnico (`SITE.technicalResponsible`), horários (`SITE.hours`), CEP, Instagram (`@clinicaodontospace`, ainda sem URL no código), link do perfil no Google, Clínica geral e Invisalign, autorização de uso de imagem dos dois profissionais.
 4. **Domínio final:** definir e ajustar `PUBLIC_SITE_URL` / `PUBLIC_BASE_PATH`; decidir entre GitHub Pages e Vercel.
 5. **Política de Privacidade** e, só depois, `PUBLIC_GTM_ID` (consentimento já pronto), GA4 e Google Ads dentro do GTM.
 6. **Páginas novas** (se aprovadas): Endodontia e Clínica geral; textos revisados por dentista; eventualmente páginas por bairro para SEO local.

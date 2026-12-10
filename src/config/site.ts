@@ -38,13 +38,13 @@ export const SITE = {
     cro: 'CRO-RJ 34718' as string | null, // confirmado pelo responsável de marketing
     photoAlt: 'Proprietário da ODONTO SPACE, cirurgião-dentista clínico geral, sorrindo diante de uma parede clara',
   },
-  // Ortodontista: primeiro nome e CRO informados pelo responsável de marketing (sobrenome/título ainda não confirmados).
+  // Ortodontista: primeiro nome e CRO informados pelo responsável de marketing (nome completo: Sayonara Dias).
   orthodontist: {
     title: 'Ortodontista',
     role: 'Ortodontia',
-    name: 'Sayonara' as string | null,
+    name: 'Sayonara Dias' as string | null,
     cro: 'CRO-RJ 46618' as string | null,
-    photoAlt: 'Sayonara, ortodontista da ODONTO SPACE, sorrindo diante de uma parede clara',
+    photoAlt: 'Sayonara Dias, ortodontista da ODONTO SPACE, sorrindo diante de uma parede clara',
   },
   logoPath: null as string | null, // a logo é importada de src/assets/brand
   ogImagePath: '/og-odonto-space.png' as string | null, // em public/
