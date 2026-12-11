@@ -4,7 +4,7 @@ Nada abaixo foi inventado no site: os campos ficam ocultos (`null` em `src/confi
 
 | # | Item | Quem resolve | Onde entra |
 |---|------|--------------|-----------|
-| 1 | CRO do Dr. Marcelo Souza e da ortodontista Sayonara Dias | Clínica | `SITE.generalDentist.cro`, `SITE.orthodontist.cro`; exigência do CFO para publicidade |
+| 1 | ~~CRO do Dr. Marcelo Souza e da ortodontista Sayonara Dias~~ — **resolvido**: CRO-RJ 34718 (Marcelo) e CRO-RJ 46618 (Sayonara), informados pelo cliente; exibidos em Clínica e Ortodontia | Clínica | `SITE.generalDentist.cro`, `SITE.orthodontist.cro` |
 | 2 | Responsável técnico (nome + CRO) | Clínica | `SITE.technicalResponsible` (aparece no rodapé quando preenchido) |
 | 3 | Razão social e CNPJ | Clínica | `SITE.legalName`, `SITE.cnpj` (Política de Privacidade) |
 | 4 | Revisão da Política de Privacidade e do texto clínico por profissional/assessoria jurídica | Clínica + jurídico | `src/pages/politica-de-privacidade.astro` |
